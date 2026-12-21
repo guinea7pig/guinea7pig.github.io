@@ -1,4 +1,4 @@
-# Simple workflow for deploying static content to GitHub Pages
+# Simple workflow for deploying static content to Pages
 name: Deploy static content to Pages
 
 on:
@@ -22,18 +22,17 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  # Single deploy job since we're just deploying
-on: [push]
-  ...
-      steps:
-        - uses: actions/checkout@v3
-          with:
-            fetch-depth: 0
-        - uses: yesolutions/mirror-action@master
-          with:
-            REMOTE: 'https://codeberg.org/guinea7pig/guinea7pig.github.io.git'
-            GIT_USERNAME: guinea7pig
-            GIT_PASSWORD: ${{ secrets.GIT_PASSWORD }}
+  mirror:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: yesolutions/mirror-action@master
+        with:
+          REMOTE: 'https://codeberg.org/guinea7pig/guinea7pig.github.io.git'
+          GIT_USERNAME: guinea7pig
+          GIT_PASSWORD: ${{ secrets.GIT_PASSWORD }}
 
   deploy:
     environment:
