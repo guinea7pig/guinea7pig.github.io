@@ -23,7 +23,18 @@ concurrency:
 
 jobs:
   # Single deploy job since we're just deploying
-  
+on: [push]
+  ...
+      steps:
+        - uses: actions/checkout@v3
+          with:
+            fetch-depth: 0
+        - uses: yesolutions/mirror-action@master
+          with:
+            REMOTE: 'https://codeberg.org/guinea7pig/guinea7pig.github.io.git'
+            GIT_USERNAME: guinea7pig
+            GIT_PASSWORD: ${{ secrets.GIT_PASSWORD }}
+
   deploy:
     environment:
       name: github-pages
