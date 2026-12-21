@@ -23,8 +23,12 @@ concurrency:
 
 jobs:
   # Single deploy job since we're just deploying
+  
   deploy:
     environment:
+    - name: mirror-repository
+  uses: yesolutions/mirror-action@v0.7.0
+  
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
